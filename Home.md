@@ -17,26 +17,24 @@ _Voice Module_
 `pip install discord.py[voice`
 
 **Reply Code**
+.. code:: py
 
-`import discord
+    import discord
 
-class = MyClient(discord.Client):
-    async def on_ready(self):
-        print(self.user.name)
-        print(self.user.id)
-        
-    async def on_message(self, message):
-        # we do not want the bot to reply to itself
-        if message.author.id == self.user.id:
-            return
+    class MyClient(discord.Client):
+        async def on_ready(self):
+            print('Logged on as', self.user)
 
-        if message.content.startswith('!hello'):
-            await message.channel.send('Hello {0.author.mention}'.format(message))
-                     
-client = MyClient()
-client.run('TOKEN')`
+        async def on_message(self, message):
+            # don't respond to ourselves
+            if message.author == self.user:
+                return
 
-_Replace 'TOKEN' With Your Bot Token_
+            if message.content == 'ping':
+                await message.channel.send('pong')
+
+    client = MyClient()
+    client.run('token')
 
 **Creator and Publisher**
 @TW彡《PRØDIGY》
