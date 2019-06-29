@@ -19,7 +19,7 @@ _Voice Module_
 **Reply Code**
 `import discord
 
-class MyClient(discord.Client):
+class = MyClient(discord.Client):
     async def on_ready(self):
         print(self.user.name)
         print(self.user.id)
